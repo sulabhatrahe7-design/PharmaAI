@@ -96,28 +96,68 @@ model.fit(X_train, y_train)
 
 
 def get_drug_data(name):
-    compounds = pcp.get_compounds(name, "name")
+    search_name = name.strip()
+
+    if not search_name:
+        return None
+
+    # Common brand name to generic name mapping
+    brand_names = {
+        "dolo 650": "Paracetamol",
+        "dolo": "Paracetamol",
+        "crocin": "Paracetamol",
+        "calpol": "Paracetamol"
+    }
+
+    lookup_name = brand_names.get(search_name.lower(), search_name)
+
+    compounds = []
+
+    # Search using the original or mapped name
+    for query in [lookup_name, search_name]:
+        try:
+            compounds = pcp.get_compounds(query, "name")
+        except Exception:
+            compounds = []
+
+        if compounds:
+            break
+
+    # Try synonym search if needed
+    if not compounds:
+        try:
+            compounds = pcp.get_compounds(lookup_name, "synonym")
+        except Exception:
+            compounds = []
 
     if not compounds:
         return None
 
-    drug = compounds[0]
-    molecule = Chem.MolFromSmiles(drug.canonical_smiles)
+    for drug in compounds:
+        try:
+            smiles = drug.connectivity_smiles or drug.canonical_smiles
+            molecule = Chem.MolFromSmiles(smiles)
 
-    if molecule is None:
-        return None
+            if molecule is None:
+                continue
 
-    return {
-        "Name": name,
-        "Formula": drug.molecular_formula,
-        "Molecular Weight": round(Descriptors.MolWt(molecule), 2),
-        "LogP": round(Descriptors.MolLogP(molecule), 2),
-        "TPSA": round(Descriptors.TPSA(molecule), 2),
-        "H-Bond Donors": Lipinski.NumHDonors(molecule),
-        "H-Bond Acceptors": Lipinski.NumHAcceptors(molecule),
-        "Molecule": molecule
-    }
+            return {
+                "Name": drug.iupac_name or lookup_name,
+                "Search Name": search_name,
+                "Generic Name": lookup_name,
+                "Formula": drug.molecular_formula,
+                "Molecular Weight": round(Descriptors.MolWt(molecule), 2),
+                "LogP": round(Descriptors.MolLogP(molecule), 2),
+                "TPSA": round(Descriptors.TPSA(molecule), 2),
+                "H-Bond Donors": Lipinski.NumHDonors(molecule),
+                "H-Bond Acceptors": Lipinski.NumHAcceptors(molecule),
+                "Molecule": molecule
+            }
 
+        except Exception:
+            continue
+
+    return None
 
 # Sidebar
 st.sidebar.title("💊 PharmaAI")
@@ -427,7 +467,7 @@ if st.button("Analyze Drug"):
             st.warning("Please enter a drug name.")
 elif page == "Compound Comparison":
  st.header("Compound Comparison")
- col2 = st.columns(2)
+ col1 , col2 = st.columns(2)
  with col1:
         drug1 = st.text_input("First Drug", "Aspirin", key="first_drug_input")
 
@@ -531,20 +571,22 @@ elif page == "SMILES to 3D Molecular Structure":
         except Exception as e:
             st.error(f"Error: {e}")
 elif page == "AI Drug Predictor":
-  "Drug Interaction Checker",
 
-st.header("🤖 AI Drug Predictor")
-st.write("Educational molecular property analysis")
+    st.header("🤖 AI Drug Predictor")
+    st.write("Educational molecular property analysis")
 
-drug_name = st.text_input("Enter Drug Name", "Aspirin", key="ai_predictor_input")
+    drug_name = st.text_input(
+        "Enter Drug Name",
+        "Aspirin",
+        key="ai_predictor_input"
+    )
 
-if st.button("Predict Drug Properties"):
+    if st.button("Predict Drug Properties", key="predict_properties"):
 
         try:
             data = get_drug_data(drug_name)
 
             if data:
-
                 st.success("Molecular Analysis Completed!")
 
                 col1, col2, col3 = st.columns(3)
@@ -554,91 +596,163 @@ if st.button("Predict Drug Properties"):
                 col3.metric("TPSA", data["TPSA"])
 
                 st.subheader("Molecular Information")
-
                 st.write("Formula:", data["Formula"])
                 st.write("H-Bond Donors:", data["H-Bond Donors"])
                 st.write("H-Bond Acceptors:", data["H-Bond Acceptors"])
 
                 st.subheader("AI Screening Demo")
-
                 st.info(
-                    "This page currently displays molecular properties. "
+                    "This page displays molecular properties. "
                     "A scientifically validated prediction model "
                     "has not yet been integrated."
                 )
- 
+
             else:
                 st.warning("Drug not found.")
 
         except Exception as e:
             st.error(f"Error: {e}")
+
 elif page == "Drug Interaction Checker":
 
     st.header("💊 Drug Interaction Checker")
-
-    st.write("Educational Drug Interaction Information Tool")
+    st.write(
+        "Educational tool for reviewing two pharmaceutical compounds."
+    )
 
     col1, col2 = st.columns(2)
 
     with col1:
-        drug1 = st.text_input("First Drug", "Aspirin")
+        drug1 = st.text_input(
+            "First Drug",
+            "Aspirin",
+            key="interaction_drug1"
+        )
 
     with col2:
-        drug2 = st.text_input("Second Drug", "Ibuprofen")
+        drug2 = st.text_input(
+            "Second Drug",
+            "Ibuprofen",
+            key="interaction_drug2"
+        )
 
-    if st.button("Check Interaction"):
+    if st.button("Check Interaction", key="check_interaction"):
 
-        if drug1.strip() and drug2.strip():
+        if not drug1.strip() or not drug2.strip():
+            st.warning("Please enter both drug names.")
 
-            if drug1.lower() == drug2.lower():
-                st.warning("Please enter two different drug names.")
-
-            else:
-                st.info("Drug names entered successfully.")
-
-                st.write("First Drug:", drug1)
-                st.write("Second Drug:", drug2)
-
-                st.warning(
-                    "Interaction data source is not connected yet. "
-                    "No interaction or safety conclusion can be made."
-                )
+        elif drug1.strip().lower() == drug2.strip().lower():
+            st.warning("Please enter two different drug names.")
 
         else:
-            st.warning("Please enter both drug names.")
+            st.subheader("Drug Information")
+
+            for drug_name in [drug1.strip(), drug2.strip()]:
+
+                st.write(f"### {drug_name}")
+
+                try:
+                    data = get_drug_data(drug_name)
+
+                    if data:
+                        st.success("Compound information found.")
+
+                        st.write("**Chemical Name:**", data["Name"])
+                        st.write("**Formula:**", data["Formula"])
+                        st.write(
+                            "**Molecular Weight:**",
+                            data["Molecular Weight"]
+                        )
+                    else:
+                        st.warning(
+                            f"No compound record found for {drug_name}."
+                        )
+
+                except Exception:
+                    st.warning(
+                        f"Could not retrieve information for {drug_name}."
+                    )
+
+            st.divider()
+
+            st.warning(
+                "Important: This module does not detect or verify "
+                "drug interactions. A verified interaction database "
+                "is not connected. Do not use this tool to make "
+                "medication safety decisions."
+            )
+
+    st.caption(
+        "Educational research prototype — not for clinical use."
+    )
 elif page == "Toxicity Prediction":
 
-    st.header("🧪 Toxicity Prediction")
+    st.header("🧪 Toxicity Analysis")
 
-    st.write("Educational Molecular Toxicity Analysis")
+    st.write(
+        "Educational molecular property analysis "
+        "for pharmaceutical research."
+    )
 
-    drug_name = st.text_input("Enter Compound Name", "Aspirin", key="toxicity_input")
+    drug_name = st.text_input(
+        "Enter Compound Name",
+        "Aspirin",
+        key="toxicity_input"
+    )
 
-    if st.button("Analyze Toxicity"):
+    if st.button("Analyze Compound", key="toxicity_analysis_button"):
 
-        try:
-            data = get_drug_data(drug_name)
+        if not drug_name.strip():
+            st.warning("Please enter a compound name.")
 
-            if data:
-                st.success("Molecular Data Retrieved")
+        else:
+            try:
+                data = get_drug_data(drug_name.strip())
 
-                col1, col2, col3 = st.columns(3)
+                if data:
+                    st.success("Molecular Data Retrieved Successfully!")
 
-                col1.metric("Molecular Weight", data["Molecular Weight"])
-                col2.metric("LogP", data["LogP"])
-                col3.metric("TPSA", data["TPSA"])
+                    st.subheader("Molecular Properties")
 
-                st.info(
-                    "Toxicity prediction model is not integrated yet. "
-                    "These molecular properties cannot determine whether "
-                    "a compound is toxic or safe."
-                )
+                    col1, col2, col3 = st.columns(3)
 
-            else:
-                st.warning("Compound not found.")
+                    col1.metric(
+                        "Molecular Weight",
+                        data["Molecular Weight"]
+                    )
 
-        except Exception as e:
-            st.error(f"Error: {e}")
+                    col2.metric("LogP", data["LogP"])
+                    col3.metric("TPSA", data["TPSA"])
+
+                    st.subheader("Chemical Information")
+
+                    st.write("**Compound:**", data["Name"])
+                    st.write("**Formula:**", data["Formula"])
+                    st.write("**H-Bond Donors:**", data["H-Bond Donors"])
+                    st.write("**H-Bond Acceptors:**", data["H-Bond Acceptors"])
+
+                    st.subheader("Toxicity Assessment Status")
+
+                    st.warning(
+                        "A validated toxicity prediction model "
+                        "is not integrated into this application."
+                    )
+
+                    st.info(
+                        "Molecular properties alone cannot establish "
+                        "whether a compound is toxic or safe. "
+                        "No toxicity classification is provided."
+                    )
+
+                else:
+                    st.warning("Compound not found in PubChem.")
+
+            except Exception as e:
+                st.error(f"Analysis Error: {e}")
+
+    st.caption(
+        "Educational research prototype — not for clinical use."
+    )
 elif page == "Functional Group Detector":
 
     st.header("🧪 Functional Group Detector")
@@ -953,9 +1067,67 @@ elif page == "Molecular Analytics":
 
         except Exception as e:
             st.error(f"Error: {e}")
+
+elif page == "ADMET Analysis":
+
+    st.header("🧬 ADMET Analysis")
+
+    st.write(
+        "Educational analysis of Absorption, Distribution, "
+        "Metabolism, Excretion and Toxicity."
+    )
+
+    drug_name = st.text_input(
+        "Enter Compound Name",
+        "Aspirin",
+        key="admet_drug_input"
+    )
+
+    if st.button("Analyze ADMET Properties", key="admet_analyze"):
+
+        if not drug_name.strip():
+            st.warning("Please enter a compound name.")
+
+        else:
+            try:
+                data = get_drug_data(drug_name.strip())
+
+                if data:
+                    st.success("Molecular Data Retrieved!")
+
+                    st.subheader("Molecular Properties")
+
+                    col1, col2, col3 = st.columns(3)
+
+                    col1.metric("Molecular Weight", data["Molecular Weight"])
+                    col2.metric("LogP", data["LogP"])
+                    col3.metric("TPSA", data["TPSA"])
+
+                    st.subheader("ADMET Overview")
+
+                    st.write("**Absorption:** Not experimentally evaluated.")
+                    st.write("**Distribution:** Not experimentally evaluated.")
+                    st.write("**Metabolism:** Not experimentally evaluated.")
+                    st.write("**Excretion:** Not experimentally evaluated.")
+                    st.write("**Toxicity:** Not experimentally evaluated.")
+
+                    st.info(
+                        "This prototype retrieves molecular descriptors only. "
+                        "Validated ADMET prediction models and experimental "
+                        "data are not integrated."
+                    )
+
+                else:
+                    st.warning("Compound not found in PubChem.")
+
+            except Exception as e:
+                st.error(f"ADMET Analysis Error: {e}")
+
+    st.caption("Educational research prototype — not for clinical use.")
 elif page == "PDF Report Generator":
 
     from io import BytesIO
+    from datetime import datetime
     from reportlab.platypus import (
         SimpleDocTemplate,
         Paragraph,
@@ -964,43 +1136,76 @@ elif page == "PDF Report Generator":
     )
     from reportlab.lib.styles import getSampleStyleSheet
     from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
 
-    st.header("📄 PDF Report Generator")
+    st.header("📄 PharmaAI PDF Report Generator")
 
-    st.write("Generate Pharmaceutical Research Reports")
+    st.write("Generate professional pharmaceutical research reports.")
 
     drug_name = st.text_input(
-    "Enter Drug Name",
-    "Aspirin",
-    key="pdf_report_drug_name"
-)
+        "Enter Drug Name",
+        "Aspirin",
+        key="pdf_report_drug_name"
+    )
 
-    if st.button("Generate PDF Report"):
+    if st.button("Generate PDF Report", key="generate_pdf_report"):
 
         try:
-            data = get_drug_data(drug_name)
+            data = get_drug_data(drug_name.strip())
 
             if data:
 
                 buffer = BytesIO()
 
-                pdf = SimpleDocTemplate(buffer)
+                pdf = SimpleDocTemplate(
+                    buffer,
+                    pagesize=A4,
+                    rightMargin=40,
+                    leftMargin=40,
+                    topMargin=40,
+                    bottomMargin=40
+                )
 
                 styles = getSampleStyleSheet()
-
                 content = []
 
                 content.append(
                     Paragraph("PharmaAI Research Report", styles["Title"])
                 )
 
-                content.append(Spacer(1, 20))
+                content.append(Spacer(1, 12))
 
                 content.append(
-                    Paragraph(f"Drug Name: {data['Name']}", styles["Normal"])
+                    Paragraph(
+                        "AI-Based Drug Discovery and Virtual Screening System",
+                        styles["Normal"]
+                    )
                 )
 
                 content.append(Spacer(1, 15))
+
+                content.append(
+                    Paragraph(
+                        f"<b>Search Name:</b> {drug_name.strip()}",
+                        styles["Normal"]
+                    )
+                )
+
+                content.append(
+                    Paragraph(
+                        f"<b>Compound Name:</b> {data['Name']}",
+                        styles["Normal"]
+                    )
+                )
+
+                content.append(
+                    Paragraph(
+                        f"<b>Report Date:</b> {datetime.now().strftime('%d-%m-%Y %H:%M')}",
+                        styles["Normal"]
+                    )
+                )
+
+                content.append(Spacer(1, 20))
 
                 table_data = [
                     ["Molecular Property", "Value"],
@@ -1012,44 +1217,49 @@ elif page == "PDF Report Generator":
                     ["H-Bond Acceptors", str(data["H-Bond Acceptors"])]
                 ]
 
-                table = Table(table_data)
+                table = Table(
+                    table_data,
+                    colWidths=[220, 220]
+                )
 
                 table.setStyle([
                     ("BACKGROUND", (0, 0), (-1, 0), colors.darkblue),
                     ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-                    ("GRID", (0, 0), (-1, -1), 1, colors.grey),
-                    ("PADDING", (0, 0), (-1, -1), 8)
+                    ("GRID", (0, 0), (-1, -1), 0.7, colors.grey),
+                    ("PADDING", (0, 0), (-1, -1), 9),
+                    ("VALIGN", (0, 0), (-1, -1), "MIDDLE")
                 ])
 
                 content.append(table)
-
-                content.append(Spacer(1, 20))
+                content.append(Spacer(1, 25))
 
                 content.append(
                     Paragraph(
-                        "Educational research report only. "
-                        "These values do not establish drug safety "
-                        "or treatment effectiveness.",
+                        "<b>Disclaimer:</b> This report is generated "
+                        "for educational and research purposes only. "
+                        "Molecular descriptors do not establish drug "
+                        "safety, toxicity, clinical effectiveness or "
+                        "treatment suitability.",
                         styles["Normal"]
                     )
                 )
 
                 pdf.build(content)
 
-                st.success("PDF Report Generated!")
+                st.success("Professional PDF Report Generated!")
 
                 st.download_button(
-                    "Download PDF Report",
+                    "📥 Download PharmaAI PDF Report",
                     data=buffer.getvalue(),
                     file_name="PharmaAI_Drug_Report.pdf",
                     mime="application/pdf"
                 )
 
             else:
-                st.warning("Drug not found.")
+                st.warning("Drug not found in PubChem.")
 
         except Exception as e:
-            st.error(f"Error: {e}")
+            st.error(f"PDF Generation Error: {e}")
 elif page == "Molecular Similarity Search":
 
     from rdkit import DataStructs
@@ -1093,11 +1303,49 @@ elif page == "Molecular Similarity Search":
                 similarity = DataStructs.TanimotoSimilarity(fp1, fp2)
 
                 st.success("Comparison Complete!")
+                st.subheader("Molecular Structure Comparison")
+
+                col1, col2 = st.columns(2)
+
+                with col1:
+                    st.write("**" + data1["Name"] + "**")
+                    st.image(Draw.MolToImage(data1["Molecule"]))
+
+                with col2:
+                    st.write("**" + data2["Name"] + "**")
+                    st.image(Draw.MolToImage(data2["Molecule"]))
 
                 st.metric(
                     "Structural Similarity",
                     f"{similarity * 100:.2f}%"
                 )
+                st.subheader("Molecular Properties Comparison")
+
+                comparison_data = {
+                    "Property": [
+                        "Molecular Weight",
+                        "LogP",
+                        "TPSA",
+                        "H-Bond Donors",
+                        "H-Bond Acceptors"
+                    ],
+                    data1["Name"]: [
+                        data1["Molecular Weight"],
+                        data1["LogP"],
+                        data1["TPSA"],
+                        data1["H-Bond Donors"],
+                        data1["H-Bond Acceptors"]
+                    ],
+                    data2["Name"]: [
+                        data2["Molecular Weight"],
+                        data2["LogP"],
+                        data2["TPSA"],
+                        data2["H-Bond Donors"],
+                        data2["H-Bond Acceptors"]
+                    ]
+                }
+
+                st.dataframe(comparison_data, use_container_width=True)
 
                 st.info(
                     "This score measures molecular fingerprint similarity, "
@@ -1176,15 +1424,13 @@ elif page == "Drug Database":
         key="drug_database_search"
     )
 
-    if st.button("Search Database"):
+    if st.button("Search Database", key="search_drug_database"):
 
         try:
             data = get_drug_data(search_name)
 
             if data:
-
                 st.success("Compound Found!")
-
                 st.subheader(data["Name"])
 
                 col1, col2, col3 = st.columns(3)
@@ -1198,14 +1444,29 @@ elif page == "Drug Database":
                 st.write("H-Bond Acceptors:", data["H-Bond Acceptors"])
 
                 st.subheader("Molecular Structure")
-
+                st.success("CSV Download Section Reached")
                 st.image(Draw.MolToImage(data["Molecule"]))
+
+                csv_data = (
+                    "Drug Name,Formula,Molecular Weight,LogP,TPSA\n"
+                    f"{data['Name']},{data['Formula']},"
+                    f"{data['Molecular Weight']},{data['LogP']},"
+                    f"{data['TPSA']}"
+                )
+
+                st.download_button(
+                    label="📥 Download Drug Data (CSV)",
+                    data=csv_data,
+                    file_name="PharmaAI_Drug_Database.csv",
+                    mime="text/csv",
+                    key="drug_database_csv"
+                )
 
             else:
                 st.warning("Drug not found in PubChem.")
 
         except Exception as e:
-            st.error(f"Error: {e}")
+            st.error(f"Error: {e}") 
 elif page == "About Project":
 
     st.header("About PharmaAI")
