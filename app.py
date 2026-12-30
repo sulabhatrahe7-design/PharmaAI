@@ -161,28 +161,37 @@ def get_drug_data(name):
 
 # Sidebar
 st.sidebar.title("💊 PharmaAI")
-page = st.sidebar.radio (
+page = st.sidebar.radio(
     "Navigation",
     [
         "Dashboard",
-        "Drug Analysis",
-        "Compound Comparison",
-        "About Project",
-        "3D Molecular Viewer",
-        "AI Drug Predictor",
-        "Drug Interaction Checker",
-        "Toxicity Prediction",
-        "ADMET Analysis",
-        "Molecular Analytics",
-        "PDF Report Generator",
-        "Drug Database",
-        "Molecular Similarity Search",
-        "Virtual Screening",
-        "SMILES to 3D Molecular Structure",
-        "Functional Group Detector",
-        "Lipinski Rule Checker",
-        "AI Research Assistant",
-        "Advanced Drug Search",
+"Drug Analysis",
+"Compound Comparison",
+"About Project",
+"3D Molecular Viewer",
+"AI Drug Predictor",
+"Drug Interaction Checker",
+"Toxicity Prediction",
+"ADMET Analysis",
+"Molecular Analytics",
+"PDF Report Generator",
+"Drug Database",
+"Molecular Similarity Search",
+"Virtual Screening",
+"SMILES to 3D Molecular Structure",
+"Functional Group Detector",
+"Lipinski Rule Checker",
+"AI Research Assistant",
+"Advanced Drug Search",
+"Molecular Docking Visualization",
+"Generic vs Brand Comparison",
+"Active Ingredient Analyzer",
+"Drug Classification",
+"FDA Label Viewer",
+"Medicine Safety Report",
+"Chemical Formula Analyzer",
+"Research Data Explorer",
+"Medicine Uses & Side Effects",
     ]
 )
 page = st.session_state.get("selected_page", page)
@@ -192,238 +201,186 @@ page = st.session_state.get("selected_page", page)
 st.title("💊 PharmaAI")
 st.subheader("AI-Based Drug Discovery and Virtual Screening System")
 st.caption("Molecular information and educational computational screening")
- 
+
+features = [
+    ("Dashboard", "🏠", "Pharmaceutical Intelligence Dashboard"),
+    ("Drug Analysis", "💊", "Analyze drug molecular properties"),
+    ("Compound Comparison", "⚖️", "Compare chemical compounds"),
+    ("About Project", "📚", "Learn about PharmaAI"),
+    ("3D Molecular Viewer", "🧊", "View 3D molecular structures"),
+    ("AI Drug Predictor", "🤖", "AI-based drug analysis demonstration"),
+    ("Drug Interaction Checker", "🔬", "Explore drug interactions"),
+    ("Toxicity Prediction", "⚠️", "Educational toxicity analysis"),
+    ("ADMET Analysis", "🧪", "Analyze ADMET properties"),
+    ("Molecular Analytics", "📊", "Molecular data analytics"),
+    ("PDF Report Generator", "📄", "Generate research reports"),
+    ("Drug Database", "🗂️", "Explore drug information"),
+    ("Molecular Similarity Search", "🔍", "Find similar molecules"),
+    ("Virtual Screening", "🧬", "Virtual compound screening"),
+    ("SMILES to 3D Molecular Structure", "🧫", "Generate 3D structures"),
+    ("Functional Group Detector", "⚗️", "Identify functional groups"),
+    ("Lipinski Rule Checker", "📋", "Check Lipinski rules"),
+    ("AI Research Assistant", "🧠", "Pharmaceutical research assistant"),
+    ("Advanced Drug Search", "🔎", "Advanced drug information search"),
+    ("Molecular Structure Generator", "🧩", "Generate molecular structures"),
+    ("Chemical Formula Analyzer", "🧮", "Analyze chemical formulas"),
+    ("Research Data Explorer", "📈", "Explore research data"),
+    ("Medicine Uses & Side Effects", "💊",
+ "Medicine uses, side effects and precautions"),
+ ("Generic vs Brand Comparison", "⚖️",
+ "Compare generic and brand medicines"),
+("Active Ingredient Analyzer", "🧪",
+ "Analyze active medicine ingredients"),
+("Drug Classification", "💊",
+ "Explore medicine classifications"),
+("FDA Label Viewer", "📄",
+ "View official FDA drug labels"),
+("Medicine Safety Report", "📋",
+ "Generate medicine safety reports")
+
+] 
 if page == "Dashboard":
+
+    st.title("💊 PharmaAI Dashboard")
+    st.caption("AI-Based Pharmaceutical Intelligence Platform")
+
+    # Welcome Box
     st.markdown("""
-    <div class="topbar">
-        <h2>💊 PharmaAI</h2>
-        <span>🔍 Pharmaceutical Intelligence | 👤 Researcher</span>
-    </div>
-    """, unsafe_allow_html=True)
-    st.markdown("""
-<style>
-    .block-container {
-        padding-top: 1rem;
-        max-width: 100%;
-    }
-
-    .topbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: linear-gradient(90deg, #071a3b, #102d60);
-        border: 1px solid #2458a5;
-        border-radius: 14px;
-        padding: 15px 22px;
-        margin-bottom: 20px;
-    }
-
-    .topbar h2 {
-        color: #35c7ff;
-        margin: 0;
-    }
-
-    .topbar span {
-        color: #dbeafe;
-        font-size: 15px;
-    }
-</style>
-""", unsafe_allow_html=True)
-    st.markdown("""
-<style>
-    .block-container {
-        padding-top: 1rem;
-        max-width: 100%;
-    }
-
-    .topbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: linear-gradient(90deg, #071a3b, #102d60);
-        border: 1px solid #2458a5;
-        border-radius: 14px;
-        padding: 15px 22px;
-        margin-bottom: 20px;
-    }
-
-    .topbar h2 {
-        color: #35c7ff;
-        margin: 0;
-    }
-
-    .topbar span {
-        color: #dbeafe;
-        font-size: 15px;
-    }
-</style>
-""", unsafe_allow_html=True)
-
-    st.markdown("""
-<style>
-.stat {
-    background: linear-gradient(135deg, #101d42, #102d62);
-    border: 1px solid #2455a0;
-    border-radius: 14px;
-    padding: 17px;
-    text-align: center;
-    color: white;
-    margin-bottom: 15px;
-}
-
-.stat h2 {
-    color: #35c7ff;
-    margin: 0;
-}
-
-.feature {
-    background: linear-gradient(145deg, #071a3b, #102d60);
-    border: 1px solid #2458a5;
-    border-radius: 14px;
-    padding: 16px;
-    min-height: 145px;
-    margin-bottom: 12px;
-    color: white;
-}
-
-.feature h3 {
-    color: #48caff;
-    font-size: 19px;
-}
-
-.feature p {
-    color: #dbeafe;
-    font-size: 14px;
-}
-
-.activity {
-    background: #081936;
-    border: 1px solid #2458a5;
-    border-radius: 15px;
-    padding: 18px;
-    color: white;
-}
-</style>
-""", unsafe_allow_html=True)
-
-
-    st.markdown("""
-    <div class="hero">
-        <h1>Pharma<span style="color:#32caff;">AI</span></h1>
-        <h2>Discover &nbsp; • &nbsp; Analyze &nbsp; • &nbsp; Innovate</h2>
-        <p>Your Intelligent Partner in Pharmaceutical Research</p>
-        <p>💊 AI-Powered Pharmaceutical Research Platform</p>
+    <div style="
+        background:linear-gradient(120deg,#172554,#1e3a8a);
+        padding:28px;
+        border-radius:15px;
+        margin:15px 0;
+        border:1px solid #3b82f6;
+    ">
+        <h2 style="color:white;">Welcome to PharmaAI 🚀</h2>
+        <p style="color:#dbeafe;font-size:17px;">
+            AI-Powered Pharmaceutical Research & Molecular Intelligence
+        </p>
+        <p style="color:#bfdbfe;">
+            Explore drug analysis, molecular structures, AI demonstrations
+            and pharmaceutical research tools.
+        </p>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("### 📊 PharmaAI Overview")
+    st.divider()
 
-    c1, c2, c3, c4 = st.columns(4)
+    # Statistics Boxes
+    col1, col2, col3, col4 = st.columns(4)
 
-    with c1:
+    stats = [
+        ("22", "Project Modules", "🧬"),
+        ("RDKit", "Molecular Toolkit", "🔬"),
+        ("Random Forest", "ML Algorithm", "🤖"),
+        ("Ready", "3D Renderer", "🧊")
+    ]
+
+    for col, stat in zip([col1, col2, col3, col4], stats):
+        with col:
+            st.markdown(f"""
+            <div style="
+                background:linear-gradient(120deg,#172554,#1e3a8a);
+                padding:18px 10px;
+                border-radius:12px;
+                text-align:center;
+                min-height:125px;
+                border:1px solid #3b82f6;
+            ">
+                <h2 style="color:white;">{stat[0]}</h2>
+                <p style="color:#dbeafe;">{stat[2]} {stat[1]}</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+    st.divider()
+
+    # Feature Boxes
+    st.subheader("🧬 Explore PharmaAI Features")
+
+    for i in range(0, len(features), 3):
+
+        cols = st.columns(3)
+
+        for j, feature in enumerate(features[i:i+3]):
+
+            name = feature[0]
+            icon = feature[1] if len(feature) > 1 else "🧪"
+            description = feature[2] if len(feature) > 2 else ""
+
+            with cols[j]:
+
+                st.markdown(f"""
+                <div style="
+                    background:linear-gradient(120deg,#172554,#1e3a8a);
+                    padding:18px;
+                    border-radius:12px;
+                    min-height:150px;
+                    margin-bottom:8px;
+                    border:1px solid #3b82f6;
+                ">
+                    <h2 style="text-align:center;">{icon}</h2>
+                    <h4 style="color:white;">{name}</h4>
+                    <p style="color:#dbeafe;">{description}</p>
+                </div>
+                """, unsafe_allow_html=True)
+
+                if st.button(
+                    f"Open {name}",
+                    key=f"dashboard_{i+j}_{name}",
+                    use_container_width=True
+                ):
+                    st.session_state.selected_page = name
+                    st.rerun()
+
+    st.divider()
+
+    # About and Activity Boxes
+    col_left, col_right = st.columns(2)
+
+    with col_left:
         st.markdown("""
-        <div class="stat">
-        <h2>19</h2>
-        <b>Project Modules</b>
+        <div style="
+            background:linear-gradient(120deg,#172554,#1e3a8a);
+            padding:20px;
+            border-radius:12px;
+            border:1px solid #3b82f6;
+            min-height:170px;
+        ">
+            <h3 style="color:white;">📚 About PharmaAI</h3>
+            <p style="color:#dbeafe;">
+                PharmaAI is an educational pharmaceutical research platform
+                developed using Python, Streamlit and RDKit.
+            </p>
         </div>
         """, unsafe_allow_html=True)
 
-    with c2:
+    with col_right:
         st.markdown("""
-        <div class="stat">
-        <h2>RDKit</h2>
-        <b>Molecular Toolkit</b>
+        <div style="
+            background:linear-gradient(120deg,#172554,#1e3a8a);
+            padding:20px;
+            border-radius:12px;
+            border:1px solid #3b82f6;
+            min-height:170px;
+        ">
+            <h3 style="color:white;">🕒 Recent Activity</h3>
+            <p style="color:#dbeafe;">💊 Drug Analysis</p>
+            <p style="color:#dbeafe;">🔬 Virtual Screening</p>
+            <p style="color:#dbeafe;">📊 Molecular Analytics</p>
         </div>
         """, unsafe_allow_html=True)
 
-    with c3:
-        st.markdown("""
-        <div class="stat">
-        <h2>Python</h2>
-        <b>Core Technology</b>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with c4:
-        st.markdown("""
-        <div class="stat">
-        <h2>3D</h2>
-        <b>Molecular Viewer</b>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.markdown("### 🧬 Explore PharmaAI Features")
-
-    left, right = st.columns([3, 1])
-
-    with left:
-        features = [
-            ("Drug Analysis", "💊", "Explore drug properties."),
-            ("Compound Comparison", "🧪", "Compare compounds."),
-            ("3D Molecular Viewer", "🔬", "View 3D structures."),
-            ("AI Drug Predictor", "🧠", "Explore drug properties."),
-            ("Drug Interaction Checker", "💉", "Interaction information."),
-            ("Toxicity Prediction", "☣️", "Toxicity concepts."),
-            ("ADMET Analysis", "🧫", "ADMET properties."),
-            ("Molecular Analytics", "📊", "Molecular data."),
-            ("PDF Report Generator", "📄", "Generate reports."),
-            ("Drug Database", "🗄️", "Search drug information."),
-            ("Molecular Similarity Search", "🔍", "Compare structures."),
-            ("Virtual Screening", "⚗️", "Screen compounds."),
-            ("SMILES to 3D Molecular Structure", "⚛️", "Create structures."),
-            ("Functional Group Detector", "🧬", "Identify groups."),
-            ("Lipinski Rule Checker", "💊", "Check drug-likeness."),
-            ("AI Research Assistant", "🤖", "Research topics."),
-            ("Advanced Drug Search", "🔎", "Advanced search.")
-        ]
-
-        for i in range(0, len(features), 4):
-            cols = st.columns(4)
-
-            for col, (name, icon, description) in zip(cols, features[i:i+4]):
-                with col:
-                    st.markdown(f"""
-                    <div class="feature">
-                        <div style="font-size:45px;text-align:center;">{icon}</div>
-                        <h3>{name}</h3>
-                        <p>{description}</p>
-                    </div>
-                    """, unsafe_allow_html=True)
-
-                    if st.button(f"Open {name}", key=f"open_{i}_{name}"):
-                        st.session_state.selected_page = name
-                        st.rerun()
-
-    with right:
-        st.markdown("""
-        <div class="activity">
-            <h3>🕒 Recent Activity</h3>
-            <p>🟢 Drug Analysis</p>
-            <p>🔵 Virtual Screening</p>
-            <p>🟡 Molecular Analytics</p>
-            <p>🟣 Drug Database</p>
-            <hr>
-            <h3>🚀 Start Exploring</h3>
-            <p>Discover pharmaceutical research tools.</p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.markdown("""
-    <div class="hero" style="text-align:center; margin-top:15px;">
-        <h2>PharmaAI – Revolutionizing Pharmaceutical Research</h2>
-        <p>With the Power of Artificial Intelligence</p>
-    </div>
-    """, unsafe_allow_html=True)
+    st.divider()
 
     st.warning(
         "PharmaAI is an educational research platform. "
         "Its demonstration features are not clinically validated."
     )
 elif page == "Drug Analysis":
-  st.header("Drug Analysis")
-drug_name = st.text_input("Enter Drug Name", key="drug_analysis_input")
+    st.header("Drug Analysis")
+drug_name = st.text_input("Enter Drug Name")
 if st.button("Analyze Drug"):
-        if drug_name.strip():
+ if drug_name.strip():
             try:
                 data = get_drug_data(drug_name)
 
@@ -463,8 +420,10 @@ if st.button("Analyze Drug"):
 
             except Exception as e:
                 st.error(f"Error: {e}")
-        else:
-            st.warning("Please enter a drug name.")
+                
+            else:
+                     st.warning("Please enter a drug name.")
+
 elif page == "Compound Comparison":
  st.header("Compound Comparison")
  col1 , col2 = st.columns(2)
@@ -570,6 +529,7 @@ elif page == "SMILES to 3D Molecular Structure":
 
         except Exception as e:
             st.error(f"Error: {e}")
+
 elif page == "AI Drug Predictor":
 
     st.header("🤖 AI Drug Predictor")
@@ -964,48 +924,983 @@ elif page == "Advanced Drug Search":
             except Exception as e:
                 st.error(f"Search Error: {e}")
 
-    st.caption("Educational research tool. Verify information with reliable sources.")            
-elif page == "AI Drug Predictor":
+    st.caption("Educational research tool. Verify information with reliable sources.")
 
-    st.header("🤖 AI Drug Predictor")
-    st.write("Educational molecular property analysis")
+elif page == "Medicine Uses & Side Effects":
 
-    drug_name = st.text_input("Enter Drug Name", "Aspirin", key="ai_predictor_input_2")
+    import requests
 
-    if st.button("Predict Drug Properties", key="ai_drug_predict_btn"):
+    st.header("💊 Medicine Uses & Side Effects")
+    st.caption("Medicine Information and Safety Research")
+
+    st.markdown("""
+    <div style="
+        background:linear-gradient(120deg,#172554,#1e3a8a);
+        padding:22px;
+        border-radius:14px;
+        border:1px solid #3b82f6;
+    ">
+        <h2 style="color:white;">Medicine Information Explorer 💊</h2>
+        <p style="color:#dbeafe;">
+            Explore medicine uses, side effects, warnings
+            and pharmaceutical information.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.divider()
+
+    medicine_name = st.text_input(
+        "Enter Medicine Name",
+        placeholder="Example: Paracetamol",
+        key="medicine_uses_search"
+    )
+
+    if st.button("🔍 Search Medicine", key="medicine_uses_button"):
+
+        if not medicine_name.strip():
+
+            st.warning("Please enter a medicine name.")
+
+        else:
+
+            with st.spinner("Searching medicine information..."):
+
+                try:
+
+                    url = "https://api.fda.gov/drug/label.json"
+
+                    params = {
+    "search": (
+        f'openfda.brand_name:{medicine_name.strip()} '
+        f'OR openfda.generic_name:{medicine_name.strip()} '
+        f'OR {medicine_name.strip()}'
+    ),
+    "limit": 10
+}
+
+                    response = requests.get(
+                        url,
+                        params=params,
+                        timeout=20
+                    )
+
+                    if response.status_code == 404:
+
+                        st.warning(
+                            "Medicine information not found in this database."
+                        )
+
+                    else:
+
+                        response.raise_for_status()
+
+                        data = response.json()
+                        results = data.get("results", [])
+
+                        if not results:
+
+                            st.warning("No medicine records found.")
+                        
+
+
+                        else:
+
+                            result = results[0]
+
+                            openfda = result.get("openfda", {})
+
+                            st.success("Medicine information found!")
+
+                            st.subheader("💊 Medicine Details")
+
+                            st.write(
+                                "**Brand Name:**",
+                                ", ".join(openfda.get("brand_name", []))
+                                or "Not available"
+                            )
+
+                            st.write(
+                                "**Generic Name:**",
+                                ", ".join(openfda.get("generic_name", []))
+                                or "Not available"
+                            )
+
+                            st.divider()
+
+                            sections = [
+                                ("🩺 Medical Uses", "indications_and_usage"),
+                                ("🎯 Purpose", "purpose"),
+                                ("⚙️ How It Works", "clinical_pharmacology"),
+                                ("⚠️ Side Effects", "adverse_reactions"),
+                                ("🚨 Serious Warnings", "boxed_warning"),
+                                ("📋 Precautions", "precautions"),
+                                ("⛔ Contraindications", "contraindications"),
+                                ("🔄 Drug Interactions", "drug_interactions")
+                            ]
+
+                            for heading, field in sections:
+
+                                content = result.get(field, [])
+
+                                if isinstance(content, str):
+                                    content = [content]
+
+                                with st.expander(heading):
+
+                                    if content:
+                                        for item in content:
+                                            st.write(item)
+                                    else:
+                                        st.info(
+                                            "This information is not available "
+                                            "in the retrieved label."
+                                        )
+
+                            st.caption(
+                                "Source: US FDA openFDA Drug Label Database"
+                            )
+
+                except requests.exceptions.Timeout:
+
+                    st.error("Request timed out. Please try again.")
+
+                except requests.exceptions.RequestException as e:
+
+                    st.error(f"Connection error: {e}")
+
+                except Exception as e:
+
+                    st.error(f"Unable to process information: {e}")
+
+    st.divider()
+
+    st.warning(
+        "Educational research only. Drug labels may vary by country "
+        "and product. Information is not a substitute for professional "
+        "medical advice. Do not use this tool to decide whether to "
+        "start, stop or change a medicine."
+    )
+elif page == "Generic vs Brand Comparison":
+
+    import requests
+    import pandas as pd
+
+    st.header("⚖️ Generic vs Brand Comparison")
+    st.caption("Compare medicine information using official FDA label data")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        brand_name = st.text_input(
+            "Enter Brand Medicine Name",
+            key="brand_comparison_input"
+        )
+
+    with col2:
+        generic_name = st.text_input(
+            "Enter Generic Medicine Name",
+            key="generic_comparison_input"
+        )
+
+    if st.button("Compare Medicines", key="compare_medicines_button"):
+
+        if not brand_name.strip() or not generic_name.strip():
+            st.warning("Please enter both medicine names.")
+
+        else:
+
+            def get_medicine_info(name):
+                url = "https://api.fda.gov/drug/label.json"
+
+                params = {
+                    "search": f'openfda.brand_name:"{name.strip()}" OR openfda.generic_name:"{name.strip()}"',
+                    "limit": 1
+                }
+
+                try:
+                    response = requests.get(
+                        url,
+                        params=params,
+                        timeout=20
+                    )
+
+                    if response.status_code == 200:
+                        data = response.json()
+                        results = data.get("results", [])
+
+                        if results:
+                            return results[0]
+
+                    return None
+
+                except requests.RequestException:
+                    return None
+
+            with st.spinner("Fetching medicine information..."):
+
+                brand_data = get_medicine_info(brand_name)
+                generic_data = get_medicine_info(generic_name)
+
+            if not brand_data and not generic_data:
+                st.error("No medicine label information found.")
+
+            else:
+
+                def extract_info(data):
+                    if not data:
+                        return {
+                            "Brand Name": "Not available",
+                            "Generic Name": "Not available",
+                            "Manufacturer": "Not available",
+                            "Active Ingredients": "Not available",
+                            "Dosage Form": "Not available",
+                            "Route": "Not available"
+                        }
+
+                    fda = data.get("openfda", {})
+
+                    def get_value(key):
+                        values = fda.get(key, [])
+                        return ", ".join(values) if values else "Not available"
+
+                    return {
+                        "Brand Name": get_value("brand_name"),
+                        "Generic Name": get_value("generic_name"),
+                        "Manufacturer": get_value("manufacturer_name"),
+                        "Active Ingredients": get_value("substance_name"),
+                        "Dosage Form": get_value("dosage_form"),
+                        "Route": get_value("route")
+                    }
+
+                brand_info = extract_info(brand_data)
+                generic_info = extract_info(generic_data)
+
+                comparison = pd.DataFrame({
+                    "Information": list(brand_info.keys()),
+                    "Brand Medicine": list(brand_info.values()),
+                    "Generic Medicine": list(generic_info.values())
+                })
+
+                st.success("Comparison completed!")
+
+                st.dataframe(
+                    comparison,
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+                st.info(
+                    "Educational research only. Similar ingredients or "
+                    "label information do not establish therapeutic "
+                    "equivalence or interchangeability. Consult a "
+                    "qualified pharmacist or doctor."
+                )
+
+                st.caption("Source: US FDA openFDA drug label database.")
+
+elif page == "Active Ingredient Analyzer":
+
+    import requests
+
+    st.header("🧪 Active Ingredient Analyzer")
+    st.caption("Analyze Active Ingredients in Medicines")
+
+    medicine_name = st.text_input(
+        "Enter Medicine Name",
+        placeholder="Example: Tylenol",
+        key="active_ingredient_input"
+    )
+
+    if st.button(
+        "🔍 Analyze Ingredients",
+        key="active_ingredient_button"
+    ):
+
+        if not medicine_name.strip():
+
+            st.warning("Please enter a medicine name.")
+
+        else:
+
+            url = "https://api.fda.gov/drug/label.json"
+
+            params = {
+                "search": (
+                    f'openfda.brand_name:"{medicine_name.strip()}" '
+                    f'OR openfda.generic_name:"{medicine_name.strip()}"'
+                ),
+                "limit": 5
+            }
+
+            try:
+
+                with st.spinner("Analyzing medicine ingredients..."):
+
+                    response = requests.get(
+                        url,
+                        params=params,
+                        timeout=20
+                    )
+
+                if response.status_code == 200:
+
+                    data = response.json()
+                    results = data.get("results", [])
+
+                    if results:
+
+                        st.success("Medicine records found!")
+
+                        for index, result in enumerate(results, start=1):
+
+                            openfda = result.get("openfda", {})
+
+                            st.subheader(f"💊 Medicine Record {index}")
+
+                            ingredient_fields = [
+                                ("Brand Name", "brand_name"),
+                                ("Generic Name", "generic_name"),
+                                ("Active Ingredient", "substance_name"),
+                                ("Manufacturer", "manufacturer_name"),
+                                ("Dosage Form", "dosage_form"),
+                                ("Route", "route")
+                            ]
+
+                            for heading, field in ingredient_fields:
+
+                                values = openfda.get(field, [])
+
+                                st.write(
+                                    f"**{heading}:** "
+                                    + (
+                                        ", ".join(values)
+                                        if values
+                                        else "Not available in this label"
+                                    )
+                                )
+
+                            st.divider()
+
+                        st.caption(
+                            "Data Source: US FDA openFDA Drug Label Database"
+                        )
+
+                    else:
+
+                        st.warning("No matching medicine records found.")
+
+                else:
+
+                    st.error("FDA database request failed.")
+
+            except requests.exceptions.Timeout:
+
+                st.error("Request timed out. Please try again.")
+
+            except requests.exceptions.RequestException as e:
+
+                st.error(f"Connection error: {e}")
+
+            except ValueError:
+
+                st.error("Unable to read FDA database response.")
+
+    st.info(
+        "Educational research only. Missing information does not mean "
+        "that a medicine has no active ingredients. Verify information "
+        "with an official product label or qualified pharmacist."
+    )
+elif page == "Drug Classification":
+
+    import requests
+
+    st.header("💊 Drug Classification")
+    st.caption("Explore Medicine Categories and Pharmacological Classes")
+
+    medicine_name = st.text_input(
+        "Enter Medicine Name",
+        placeholder="Example: Tylenol",
+        key="drug_classification_input"
+    )
+
+    if st.button(
+        "🔍 Classify Medicine",
+        key="drug_classification_button"
+    ):
+
+        if not medicine_name.strip():
+
+            st.warning("Please enter a medicine name.")
+
+        else:
+
+            url = "https://api.fda.gov/drug/label.json"
+
+            params = {
+                "search": (
+                    f'openfda.brand_name:"{medicine_name.strip()}" '
+                    f'OR openfda.generic_name:"{medicine_name.strip()}"'
+                ),
+                "limit": 5
+            }
+
+            try:
+
+                with st.spinner("Finding drug classification..."):
+
+                    response = requests.get(
+                        url,
+                        params=params,
+                        timeout=20
+                    )
+
+                if response.status_code == 200:
+
+                    data = response.json()
+                    results = data.get("results", [])
+
+                    if results:
+
+                        st.success("Medicine records found!")
+
+                        for index, result in enumerate(results, start=1):
+
+                            openfda = result.get("openfda", {})
+
+                            st.subheader(f"Medicine Record {index}")
+
+                            fields = [
+                                ("Brand Name", "brand_name"),
+                                ("Generic Name", "generic_name"),
+                                ("Active Ingredient", "substance_name"),
+                                ("Manufacturer", "manufacturer_name"),
+                                ("Pharmacological Class", "pharm_class_epc"),
+                                ("Pharmacological Class (MoA)", "pharm_class_moa"),
+                                ("Pharmacological Class (PE)", "pharm_class_pe"),
+                                ("Pharmacological Class (CS)", "pharm_class_cs"),
+                                ("Dosage Form", "dosage_form"),
+                                ("Route", "route")
+                            ]
+
+                            for heading, field in fields:
+
+                                values = openfda.get(field, [])
+
+                                st.write(
+                                    f"**{heading}:** "
+                                    + (
+                                        ", ".join(values)
+                                        if values
+                                        else "Not available in this label"
+                                    )
+                                )
+
+                            st.divider()
+
+                        st.caption(
+                            "Source: US FDA openFDA Drug Label Database"
+                        )
+
+                    else:
+
+                        st.warning("No matching medicine records found.")
+
+                else:
+
+                    st.error("FDA database request failed.")
+
+            except requests.exceptions.Timeout:
+
+                st.error("Request timed out. Please try again.")
+
+            except requests.exceptions.RequestException as e:
+
+                st.error(f"Connection error: {e}")
+
+            except ValueError:
+
+                st.error("Unable to read FDA database response.")
+
+    st.info(
+        "Educational research only. Classification fields may be "
+        "missing from some labels. Missing information does not mean "
+        "the medicine has no pharmacological classification."
+    )
+elif page == "FDA Label Viewer":
+
+    import requests
+
+    st.header("📄 FDA Label Viewer")
+    st.caption("Explore medicine labeling information from the US FDA database")
+
+    medicine_name = st.text_input(
+        "Enter Brand or Generic Medicine Name",
+        placeholder="Example: Tylenol",
+        key="fda_label_input"
+    )
+
+    if st.button("🔍 Search FDA Label", key="fda_label_button"):
+
+        if not medicine_name.strip():
+
+            st.warning("Please enter a medicine name.")
+
+        else:
+
+            url = "https://api.fda.gov/drug/label.json"
+
+            params = {
+                "search": (
+                    f'openfda.brand_name:"{medicine_name.strip()}" '
+                    f'OR openfda.generic_name:"{medicine_name.strip()}"'
+                ),
+                "limit": 5
+            }
+
+            try:
+
+                with st.spinner("Fetching FDA label information..."):
+
+                    response = requests.get(
+                        url,
+                        params=params,
+                        timeout=20
+                    )
+
+                if response.status_code == 200:
+
+                    data = response.json()
+                    results = data.get("results", [])
+
+                    if results:
+
+                        st.success("FDA label records found!")
+
+                        label_fields = [
+                            ("Indications and Usage", "indications_and_usage"),
+                            ("Dosage and Administration", "dosage_and_administration"),
+                            ("Boxed Warning", "boxed_warning"),
+                            ("Warnings", "warnings"),
+                            ("Warnings and Cautions", "warnings_and_cautions"),
+                            ("Adverse Reactions", "adverse_reactions"),
+                            ("Contraindications", "contraindications"),
+                            ("Drug Interactions", "drug_interactions"),
+                            ("Precautions", "precautions")
+                        ]
+
+                        for index, result in enumerate(results, start=1):
+
+                            openfda = result.get("openfda", {})
+
+                            st.subheader(f"📋 FDA Label Record {index}")
+
+                            for heading, field in label_fields:
+
+                                values = result.get(field, [])
+
+                                if isinstance(values, str):
+                                    values = [values]
+
+                                with st.expander(heading):
+
+                                    if values:
+                                        for value in values:
+                                            st.write(value)
+                                    else:
+                                        st.caption(
+                                            "This section is not available "
+                                            "in this database record."
+                                        )
+
+                            st.markdown("**Medicine Information**")
+
+                            for heading, field in [
+                                ("Brand Name", "brand_name"),
+                                ("Generic Name", "generic_name"),
+                                ("Manufacturer", "manufacturer_name"),
+                                ("Active Ingredient", "substance_name"),
+                                ("Dosage Form", "dosage_form"),
+                                ("Route", "route")
+                            ]:
+
+                                values = openfda.get(field, [])
+
+                                st.write(
+                                    f"**{heading}:** "
+                                    + (
+                                        ", ".join(values)
+                                        if values
+                                        else "Not available"
+                                    )
+                                )
+
+                            st.divider()
+
+                        st.caption(
+                            "Source: US FDA openFDA Drug Label Database"
+                        )
+
+                    else:
+
+                        st.warning("No matching FDA label records found.")
+
+                else:
+
+                    st.error("FDA database request failed.")
+
+            except requests.exceptions.Timeout:
+
+                st.error("Request timed out. Please try again.")
+
+            except requests.exceptions.RequestException:
+
+                st.error("Connection error. Please check your internet.")
+
+            except ValueError:
+
+                st.error("Unable to read the FDA database response.")
+
+    st.info(
+        "Educational research only. Missing label sections do not mean "
+        "that a medicine has no warnings or side effects. FDA label "
+        "information may differ from products marketed in India. "
+        "Do not use this viewer to make medicine-related decisions."
+    )
+elif page == "Medicine Safety Report":
+
+    import requests
+
+    st.header("📋 Medicine Safety Report")
+    st.caption("Generate an educational report from US FDA label data")
+
+    medicine_name = st.text_input(
+        "Enter Medicine Name",
+        placeholder="Example: Tylenol",
+        key="safety_report_input"
+    )
+
+    if st.button(
+        "Generate Safety Report",
+        key="safety_report_button"
+    ):
+
+        if not medicine_name.strip():
+
+            st.warning("Please enter a medicine name.")
+
+        else:
+
+            url = "https://api.fda.gov/drug/label.json"
+
+            params = {
+                "search": (
+                    f'openfda.brand_name:"{medicine_name.strip()}" '
+                    f'OR openfda.generic_name:"{medicine_name.strip()}"'
+                ),
+                "limit": 1
+            }
+
+            try:
+
+                with st.spinner("Generating medicine safety report..."):
+
+                    response = requests.get(
+                        url,
+                        params=params,
+                        timeout=20
+                    )
+
+                if response.status_code == 200:
+
+                    data = response.json()
+                    results = data.get("results", [])
+
+                    if results:
+
+                        result = results[0]
+                        openfda = result.get("openfda", {})
+
+                        report_sections = [
+                            ("Warnings", "warnings"),
+                            ("Boxed Warning", "boxed_warning"),
+                            ("Contraindications", "contraindications"),
+                            ("Adverse Reactions", "adverse_reactions"),
+                            ("Drug Interactions", "drug_interactions"),
+                            ("Precautions", "precautions"),
+                            ("Warnings and Cautions", "warnings_and_cautions")
+                        ]
+
+                        report = []
+                        report.append("PHARMAAI - MEDICINE SAFETY REPORT")
+                        report.append("=" * 45)
+                        report.append(f"Medicine: {medicine_name}")
+                        report.append("Source: US FDA openFDA Drug Label Database")
+                        report.append("")
+
+                        for heading, field in [
+                            ("Brand Name", "brand_name"),
+                            ("Generic Name", "generic_name"),
+                            ("Manufacturer", "manufacturer_name"),
+                            ("Active Ingredient", "substance_name"),
+                            ("Dosage Form", "dosage_form"),
+                            ("Route", "route")
+                        ]:
+
+                            values = openfda.get(field, [])
+
+                            report.append(
+                                f"{heading}: "
+                                + (
+                                    ", ".join(values)
+                                    if values
+                                    else "Not available"
+                                )
+                            )
+
+                        report.append("")
+                        report.append("SAFETY INFORMATION")
+                        report.append("=" * 45)
+
+                        st.success("Safety report generated!")
+
+                        for heading, field in report_sections:
+
+                            values = result.get(field, [])
+
+                            if isinstance(values, str):
+                                values = [values]
+
+                            st.subheader(heading)
+
+                            if values:
+
+                                for value in values:
+                                    st.write(value)
+                                    report.append(f"\n{heading}:\n{value}")
+
+                            else:
+
+                                st.caption("Not available in this FDA record.")
+                                report.append(
+                                    f"\n{heading}: Not available in this FDA record."
+                                )
+
+                        report.append("")
+                        report.append(
+                            "DISCLAIMER: Educational research only. "
+                            "Missing information does not mean absence of risk. "
+                            "This report is not a medical recommendation."
+                        )
+
+                        report_text = "\n".join(report)
+
+                        st.download_button(
+                            "⬇️ Download Safety Report",
+                            data=report_text,
+                            file_name="PharmaAI_Medicine_Safety_Report.txt",
+                            mime="text/plain",
+                            key="download_safety_report"
+                        )
+
+                    else:
+
+                        st.warning("No matching FDA label record found.")
+
+                else:
+
+                    st.error("FDA database request failed.")
+
+            except requests.exceptions.Timeout:
+
+                st.error("Request timed out. Please try again.")
+
+            except requests.exceptions.RequestException:
+
+                st.error("Connection error. Check your internet.")
+
+            except ValueError:
+
+                st.error("Unable to read FDA database response.")
+
+    st.info(
+        "Educational research only. This report does not determine "
+        "whether a medicine is safe for an individual. Do not use it "
+        "to make medicine-related decisions."
+    )
+elif page == "Molecular Docking Visualization":
+
+    st.header("🧬 Molecular Docking Visualization")
+
+    st.write("Educational 3D molecular structure visualization.")
+
+    drug_name = st.text_input(
+        "Enter Drug Name",
+        "Aspirin",
+        key="docking_drug_input"
+    )
+
+    if st.button("Generate 3D Structure", key="docking_3d_button"):
 
         try:
             data = get_drug_data(drug_name)
 
             if data:
+                smiles = (
+                    data["Molecule"].GetProp("_Name")
+                    if data["Molecule"].HasProp("_Name")
+                    else None
+                )
 
-                st.success("Molecular Analysis Completed!")
+                if not smiles:
+                    from rdkit import Chem
+                    smiles = Chem.MolToSmiles(data["Molecule"])
 
-                col1, col2, col3 = st.columns(3)
+                image_data = generate_3d_image(smiles)
 
-                col1.metric("Molecular Weight", data["Molecular Weight"])
-                col2.metric("LogP", data["LogP"])
-                col3.metric("TPSA", data["TPSA"])
+                st.success("3D Structure Generated!")
 
-                st.subheader("Molecular Information")
-
-                st.write("Formula:", data["Formula"])
-                st.write("H-Bond Donors:", data["H-Bond Donors"])
-                st.write("H-Bond Acceptors:", data["H-Bond Acceptors"])
-
-                st.subheader("AI Screening Demo")
-
-                st.info(
-                    "This page currently displays molecular properties. "
-                    "A scientifically validated prediction model "
-                    "has not yet been integrated."
+                st.image(
+                    image_data,
+                    caption=data["Name"] + " - 3D Molecular Structure",
+                    use_container_width=True
                 )
 
             else:
-                st.warning("Drug not found.")
+                st.warning("Drug not found in PubChem.")
 
         except Exception as e:
-            st.error(f"Error: {e}")
+            st.error(f"3D Generation Error: {e}")
+
+    st.caption("Educational visualization only — not molecular docking results.")
+
+elif page == "Protein Structure Viewer":
+
+    import py3Dmol
+    import streamlit.components.v1 as components
+
+    st.header("🧬 Protein Structure Viewer")
+
+    st.write("Visualize protein 3D structures using PDB files.")
+
+    uploaded_file = st.file_uploader(
+        "Upload Protein PDB File",
+        type=["pdb"],
+        key="protein_pdb_upload"
+    )
+
+    if uploaded_file is not None:
+
+        protein_data = uploaded_file.getvalue()
+
+        st.success("PDB File Uploaded Successfully!")
+
+        st.download_button(
+            "Download PDB File",
+            data=protein_data,
+            file_name=uploaded_file.name,
+            mime="chemical/x-pdb"
+        )
+
+        protein_text = protein_data.decode(
+            "utf-8", errors="replace"
+        )
+
+        st.subheader("🧬 3D Protein Structure")
+
+        view = py3Dmol.view(width=800, height=500)
+
+        view.addModel(protein_text, "pdb")
+        view.setStyle({"cartoon": {"color": "spectrum"}})
+        view.zoomTo()
+
+        html_code = view._make_html()
+
+        html_code = html_code.replace(
+            "https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js",
+            "https://3dmol.org/build/3Dmol-min.js"
+        )
+
+        components.html(
+            html_code,
+            height=520,
+            scrolling=False
+        )
+
+        st.subheader("Protein File Preview")
+
+        st.code(
+            protein_text[:5000],
+            language="text"
+        )
+
+    st.caption("Educational research prototype — not for clinical use.")
+elif page == "Chemical Reaction Analyzer":
+
+    from rdkit import Chem
+    from rdkit.Chem import Draw
+
+    st.header("⚗️ Chemical Reaction Analyzer")
+
+    st.write("Educational analysis of chemical reactions.")
+
+    reaction_smiles = st.text_input(
+        "Enter Reaction SMILES",
+        "CCO.O=O>>CC=O.O",
+        key="reaction_smiles_input"
+    )
+
+    if st.button("Analyze Reaction", key="reaction_analyze_button"):
+
+        try:
+            if ">>" not in reaction_smiles:
+                st.warning("Please enter valid reaction SMILES.")
+
+            else:
+                reactants_text, products_text = reaction_smiles.split(">>")
+
+                reactants = [
+                    Chem.MolFromSmiles(item)
+                    for item in reactants_text.split(".")
+                ]
+
+                products = [
+                    Chem.MolFromSmiles(item)
+                    for item in products_text.split(".")
+                ]
+
+                if (
+                    not reactants_text.strip()
+                    or not products_text.strip()
+                    or any(mol is None for mol in reactants + products)
+                ):
+                    st.error("Invalid reaction SMILES.")
+
+                else:
+                    st.success("Reaction SMILES parsed successfully!")
+
+                    col1, col2 = st.columns(2)
+
+                    with col1:
+                        st.subheader("Reactants")
+                        for mol in reactants:
+                            st.image(Draw.MolToImage(mol))
+
+                    with col2:
+                        st.subheader("Products")
+                        for mol in products:
+                            st.image(Draw.MolToImage(mol))
+
+                    st.info(
+                        "This tool parses and displays molecular structures. "
+                        "It does not verify reaction mechanisms or predict "
+                        "experimental outcomes."
+                    )
+
+        except Exception as e:
+            st.error(f"Reaction Analysis Error: {e}")
+
+    st.caption("Educational research prototype — not for clinical use.")
 elif page == "Molecular Analytics":
 
     st.header("📊 Molecular Analytics")
@@ -1460,7 +2355,7 @@ elif page == "Drug Database":
                     file_name="PharmaAI_Drug_Database.csv",
                     mime="text/csv",
                     key="drug_database_csv"
-                )
+                )   
 
             else:
                 st.warning("Drug not found in PubChem.")
